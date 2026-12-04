@@ -24,5 +24,8 @@ public class JobRoleSkillService {
     public List<JobRoleSkill> getAllJobRoleSkills() {
         return jobRoleSkillRepository.findAll();
     }
+    public List<JobRoleSkill> getSkillsByJobRole(Long jobRoleId) {
+    return jobRoleSkillRepository.findByJobRoleId(jobRoleId);
+}
 }
 
