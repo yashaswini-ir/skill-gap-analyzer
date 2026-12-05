@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack | Career Roles</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="modern-roles">
+
+    <div class="roles-layout">
+
+        <aside class="roles-sidebar">
+            <div class="roles-brand">
+                <div class="roles-brand-icon">S</div>
+                <span>SkillTrack</span>
+            </div>
+
+            <p class="roles-sidebar-label">WORKSPACE</p>
+
+            <nav class="roles-nav">
+                <a href="dashboard.html">◫ <span>Dashboard</span></a>
+                <a href="assessment.html">▤ <span>Assessment</span></a>
+                <a href="report.html">▥ <span>Skill Report</span></a>
+                <a href="roadmap.html">⌁ <span>Learning Roadmap</span></a>
+                <a href="roles.html" class="active">◇ <span>Career Roles</span></a>
+            </nav>
+
+            <div class="roles-sidebar-bottom">
+                <a href="index.html">↪ <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="roles-main">
+
+            <header class="roles-topbar">
+                <div>
+                    <p class="roles-eyebrow">CAREER EXPLORER</p>
+                    <h1>Choose Your Career Path</h1>
+                </div>
+
+                <a href="dashboard.html" class="roles-back-button">
+                    ← Back to Dashboard
+                </a>
+            </header>
+
+            <section class="roles-hero">
+                <div>
+                    <span class="roles-hero-tag">FIND YOUR DIRECTION</span>
+                    <h2>Build skills for the career you want.</h2>
+                    <p>
+                        Select a career role to discover its required skills,
+                        assess your current proficiency and identify areas to improve.
+                    </p>
+                </div>
+                <div class="roles-hero-symbol">✧</div>
+            </section>
+
+            <section class="roles-content">
+
+                <div class="roles-section-heading">
+                    <div>
+                        <p class="roles-eyebrow">AVAILABLE CAREER PATHS</p>
+                        <h2>Explore Career Roles</h2>
+                        <p id="roleCount">Loading available roles...</p>
+                    </div>
+                </div>
+
+                <div class="roles-search-wrap">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="roleSearch"
+                        placeholder="Search career roles..."
+                        aria-label="Search career roles"
+                    >
+                </div>
+
+                <div id="roleMessage" class="role-message" aria-live="polite">
+                    Loading career roles...
+                </div>
+
+                <div id="roleGrid" class="role-grid"></div>
+
+            </section>
+
+            <footer class="roles-footer">
+                SkillTrack · Find your path. Build your future.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/roles.js"></script>
+</body>
+</html>

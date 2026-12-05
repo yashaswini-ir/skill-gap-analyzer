@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Learning Roadmap | SkillTrack</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="modern-roadmap">
+
+    <div class="roadmap-page">
+
+        <header class="roadmap-header">
+            <div>
+                <span class="roadmap-brand">SKILLTRACK</span>
+                <h1>Your Learning Roadmap</h1>
+                <p id="roadmapRole">
+                    Your personalized career learning journey
+                </p>
+            </div>
+
+            <button class="back-dashboard"
+                    onclick="window.location.href='dashboard.html'">
+                ← Back to Dashboard
+            </button>
+        </header>
+
+        <section class="roadmap-overview">
+
+            <div class="overview-card">
+                <span class="overview-label">LEARNING PROGRESS</span>
+                <h2 id="completionText">0% Completed</h2>
+
+                <div class="roadmap-progress-track">
+                    <div id="roadmapProgress"></div>
+                </div>
+
+                <p id="progressDescription">
+                    Start completing your personalized learning goals.
+                </p>
+            </div>
+
+            <div class="overview-card">
+                <span class="overview-label">SKILLS TO IMPROVE</span>
+                <h2 id="totalSkills">0</h2>
+                <p>Skills identified from your assessment</p>
+            </div>
+
+            <div class="overview-card">
+                <span class="overview-label">COMPLETED SKILLS</span>
+                <h2 id="completedCount">0</h2>
+                <p>Learning goals completed</p>
+            </div>
+
+        </section>
+
+        <section class="roadmap-intro">
+            <div>
+                <span class="section-eyebrow">YOUR PERSONAL PLAN</span>
+                <h2>Close your skill gaps, one step at a time.</h2>
+                <p>
+                    Each learning path is generated using your current
+                    proficiency and the requirements of your selected career.
+                </p>
+            </div>
+        </section>
+
+        <section class="roadmap-content">
+
+            <div class="roadmap-section-heading">
+                <div>
+                    <h2>Your Skill Development Plan</h2>
+                    <p>Learn, practice and track your progress.</p>
+                </div>
+            </div>
+
+            <div id="roadmapList" class="roadmap-grid">
+                <div class="roadmap-loading">
+                    Preparing your personalized learning plan...
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="roadmap-footer">
+            <p>SKILLTRACK · Build skills. Build your future.</p>
+        </footer>
+
+    </div>
+
+    <script src="js/roadmap.js"></script>
+
+</body>
+</html>

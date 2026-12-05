@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Skill Gap Analyzer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="modern-dashboard">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+
+            <h2 class="brand">Skill<span>Track</span></h2>
+
+            <p class="sidebar-label">MENU</p>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="active">Overview</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="report.html">Skill Report</a>
+                <a href="roadmap.html">Learning Roadmap</a>
+                <a href="roles.html">Career Roles</a>
+                <a href="index.html">Logout</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Career Readiness Platform</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <p class="dashboard-date">STUDENT OVERVIEW</p>
+
+                    <h1>
+                        Welcome back,
+                        <span id="studentName">Student</span>!
+                    </h1>
+
+                    <p class="header-subtitle">
+                        Track your skills and career development.
+                    </p>
+                </div>
+
+                <div class="career-badge">
+                    <span>YOUR TARGET ROLE</span>
+                    <strong id="careerRole">Not Selected</strong>
+                </div>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Career Readiness</p>
+                    <h2 id="skillMatch">0%</h2>
+                    <span>Overall skill match</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Skills Matched</p>
+                    <h2 id="skillsLearned">0 / 0</h2>
+                    <span>Skills meeting requirements</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>DSA Skill Level</p>
+                    <h2 id="dsaLevel">--</h2>
+                    <span>Based on skill assessment</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Problems Solved</p>
+                    <h2 id="problemsSolved">--</h2>
+                    <span>Coding profile integration pending</span>
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="dashboard-charts">
+
+                <div class="chart-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Skill Analysis</h2>
+                            <p>Current level compared with required level</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="skillChart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="chart-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Career Readiness</h2>
+                            <p>Your current readiness score</p>
+                        </div>
+                    </div>
+
+                    <div class="readiness-chart-container">
+                        <canvas id="readinessChart"></canvas>
+                    </div>
+
+                    <p id="readinessMessage" class="chart-message">
+                        Your readiness score will appear here.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- DSA SECTION -->
+            <section class="dsa-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>DSA Performance</h2>
+                        <p>Data Structures and problem-solving development</p>
+                    </div>
+                </div>
+
+                <div class="dsa-card">
+                    <div>
+                        <h3>Data Structures</h3>
+                        <p id="dsaStatus">
+                            Complete your skill assessment to see your level.
+                        </p>
+                    </div>
+
+                    <a href="assessment.html" class="dashboard-button">
+                        Take Assessment
+                    </a>
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="quick-section">
+
+                <h2>Continue Your Journey</h2>
+
+                <div class="quick-actions">
+                    <a href="assessment.html">Take Assessment</a>
+                    <a href="report.html">View Skill Report</a>
+                    <a href="roadmap.html">View Learning Roadmap</a>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

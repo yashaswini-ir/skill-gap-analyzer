@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack | Skill Report</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="modern-report">
+
+    <div class="report-layout">
+
+        <aside class="report-sidebar">
+            <div class="report-brand">
+                <div class="brand-icon">S</div>
+                <span>SkillTrack</span>
+            </div>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="report-nav">
+                <a href="dashboard.html">◫ <span>Dashboard</span></a>
+                <a href="assessment.html">▤ <span>Assessment</span></a>
+                <a href="report.html" class="active">▥ <span>Skill Report</span></a>
+                <a href="roadmap.html">⌁ <span>Learning Roadmap</span></a>
+                <a href="roles.html">◇ <span>Career Roles</span></a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html">↪ <span>Logout</span></a>
+            </div>
+        </aside>
+
+        <main class="report-main">
+
+            <header class="report-topbar">
+                <div>
+                    <p class="topbar-label">CAREER ANALYTICS</p>
+                    <h1>Skill Gap Report</h1>
+                </div>
+
+                <a href="dashboard.html" class="back-dashboard">
+                    ← Back to Dashboard
+                </a>
+            </header>
+
+            <section class="report-welcome">
+                <div>
+                    <p class="section-eyebrow">YOUR CAREER READINESS</p>
+                    <h2 id="reportRole">Your Career Report</h2>
+                    <p class="welcome-description">
+                        Understand your current skills and discover what you need
+                        to improve for your selected career.
+                    </p>
+                </div>
+                <div class="report-decoration">✦</div>
+            </section>
+
+            <section class="report-overview">
+
+                <div class="readiness-card">
+                    <div>
+                        <p class="card-eyebrow">OVERALL READINESS</p>
+                        <h2 id="score">0%</h2>
+                        <p class="card-description">
+                            Your current match with the selected career
+                        </p>
+                    </div>
+
+                    <div class="readiness-ring" id="readinessRing">
+                        <div class="ring-inner">
+                            <strong id="ringScore">0%</strong>
+                            <span>Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="readiness-track">
+                        <div id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="summary-card matched-card">
+                    <div class="summary-icon">✓</div>
+                    <p>Matched Skills</p>
+                    <h2 id="strongCount">0</h2>
+                    <span>Skills meeting the required level</span>
+                </div>
+
+                <div class="summary-card improve-card">
+                    <div class="summary-icon">↗</div>
+                    <p>Needs Improvement</p>
+                    <h2 id="improveCount">0</h2>
+                    <span>Skills to develop further</span>
+                </div>
+
+                <div class="summary-card missing-card">
+                    <div class="summary-icon">＋</div>
+                    <p>Missing Skills</p>
+                    <h2 id="missingCount">0</h2>
+                    <span>Skills not yet learned</span>
+                </div>
+
+            </section>
+
+            <section class="report-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">PERFORMANCE BREAKDOWN</p>
+                        <h2>Skill Comparison</h2>
+                        <p>Compare your current proficiency with career requirements.</p>
+                    </div>
+                    <span class="section-tag">LEVEL 0–5</span>
+                </div>
+
+                <div class="comparison-legend">
+                    <span><i class="legend-current"></i> Your Level</span>
+                    <span><i class="legend-required"></i> Required Level</span>
+                </div>
+
+                <div id="skillChart" class="skill-chart">
+                    <p class="loading-message">Loading skill comparison...</p>
+                </div>
+            </section>
+
+            <section class="report-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-eyebrow">DETAILED ANALYSIS</p>
+                        <h2>Your Skill Analysis</h2>
+                        <p>Review the status of every skill required for your career.</p>
+                    </div>
+                </div>
+
+                <div id="reportList" class="report-list">
+                    <p class="loading-message">Loading your skill analysis...</p>
+                </div>
+            </section>
+
+            <section class="roadmap-cta">
+                <div>
+                    <p class="section-eyebrow">YOUR NEXT STEP</p>
+                    <h2>Ready to close your skill gaps?</h2>
+                    <p>Follow a learning roadmap based on your assessment results.</p>
+                </div>
+
+                <a href="roadmap.html" class="roadmap-button">
+                    View My Learning Roadmap →
+                </a>
+            </section>
+
+            <footer class="report-footer">
+                SkillTrack · Career Readiness Analyzer
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/report.js"></script>
+</body>
+</html>

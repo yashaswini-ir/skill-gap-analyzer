@@ -18,6 +18,24 @@ public class StudentSkillService {
     }
 
     public StudentSkill saveStudentSkill(StudentSkill studentSkill) {
+
+        List<StudentSkill> existingSkills =
+                studentSkillRepository.findByStudentId(
+                        studentSkill.getStudentId()
+                );
+
+        for (StudentSkill existing : existingSkills) {
+
+            if (existing.getSkillId().equals(studentSkill.getSkillId())) {
+
+                existing.setProficiencyLevel(
+                        studentSkill.getProficiencyLevel()
+                );
+
+                return studentSkillRepository.save(existing);
+            }
+        }
+
         return studentSkillRepository.save(studentSkill);
     }
 
@@ -25,4 +43,3 @@ public class StudentSkillService {
         return studentSkillRepository.findAll();
     }
 }
-

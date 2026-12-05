@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillTrack | Student Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="register-page">
+
+    <div class="register-bg">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+        <div class="register-grid"></div>
+    </div>
+
+    <main class="register-layout">
+
+        <section class="register-left">
+
+            <div class="register-brand">
+                <div class="brand-icon">S</div>
+                <span>SKILLTRACK</span>
+            </div>
+
+            <div class="register-message">
+                <span class="register-eyebrow">
+                    YOUR CAREER STARTS HERE
+                </span>
+
+                <h1>
+                    Discover your skills.<br>
+                    <span>Unlock your potential.</span>
+                </h1>
+
+                <p>
+                    Understand where you stand, identify the skills
+                    you need, and build a personalized roadmap
+                    towards your dream career.
+                </p>
+
+                <div class="register-features">
+
+                    <div class="feature-item">
+                        <div class="feature-icon">✦</div>
+                        <div>
+                            <h3>Skill Assessment</h3>
+                            <p>Understand your current technical skills.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">↗</div>
+                        <div>
+                            <h3>Career Readiness</h3>
+                            <p>Discover how prepared you are for your goal.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">⌁</div>
+                        <div>
+                            <h3>Personalized Roadmap</h3>
+                            <p>Get a learning plan based on your skill gaps.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="register-left-footer">
+                BUILD SKILLS. BUILD YOUR FUTURE.
+            </div>
+
+        </section>
+
+
+        <section class="register-right">
+
+            <div class="register-card">
+
+                <div class="form-heading">
+                    <span class="form-step">GET STARTED · STEP 01</span>
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Enter your academic details to begin your
+                        career readiness journey.
+                    </p>
+                </div>
+
+
+                <form id="registerForm">
+
+                    <div class="form-field">
+                        <label for="name">Full Name</label>
+                        <div class="input-wrapper">
+                            <span class="field-icon">♙</span>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <span class="field-icon">✉</span>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="college">College Name</label>
+                        <div class="input-wrapper">
+                            <span class="field-icon">⌂</span>
+                            <input
+                                type="text"
+                                id="college"
+                                placeholder="Enter your college name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="branch">Branch</label>
+                            <div class="input-wrapper select-wrapper">
+                                <select id="branch" required>
+                                    <option value="">Select Branch</option>
+                                    <option value="CSE">Computer Science</option>
+                                    <option value="ISE">Information Science</option>
+                                    <option value="ECE">Electronics</option>
+                                    <option value="EEE">Electrical</option>
+                                    <option value="ME">Mechanical</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="year">Study Year</label>
+                            <div class="input-wrapper select-wrapper">
+                                <select id="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" id="registerButton">
+                        <span>Start My Journey</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p class="form-note">
+                        By registering, you can begin your personalized
+                        skill assessment.
+                    </p>
+
+                    <p id="registerMessage" class="register-message-status"
+                       role="status" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+            <div class="register-copyright">
+                © 2026 SKILLTRACK · CAREER READINESS PLATFORM
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>
