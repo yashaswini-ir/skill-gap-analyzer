@@ -12,7 +12,8 @@ registerForm.addEventListener("submit", async function (event) {
         email: document.getElementById("email").value.trim(),
         college: document.getElementById("college").value.trim(),
         department: document.getElementById("branch").value,
-        yearOfStudy: Number(document.getElementById("year").value)
+        yearOfStudy: Number(document.getElementById("year").value),
+        hackerrankProfile: document.getElementById("hackerrankProfile").value.trim()
     };
 
     if (
@@ -43,7 +44,13 @@ registerForm.addEventListener("submit", async function (event) {
         });
 
         if (!response.ok) {
-            throw new Error("Registration failed. Please try again.");
+            const errorBody = await response.json().catch(() => ({}));
+            throw new Error(
+                errorBody.detail || errorBody.message ||
+                (response.status === 409
+                    ? "This email is already registered."
+                    : "Registration failed. Please check your details and try again.")
+            );
         }
 
         const savedStudent = await response.json();
@@ -63,7 +70,7 @@ registerForm.addEventListener("submit", async function (event) {
 
         console.error("Registration error:", error);
 
-        registerMessage.textContent =
+        registerMessage.textContent = error.message ||
             "Registration failed. Check whether the backend is running.";
 
         registerMessage.className = "register-message-status error";

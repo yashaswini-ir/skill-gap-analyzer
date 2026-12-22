@@ -3772,6 +3772,18 @@ body.register-page {
     color: #66748e;
 }
 
+/* Keep browser-saved form values consistent with the dark input theme. */
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus,
+.input-wrapper input:-webkit-autofill:active {
+    -webkit-text-fill-color: #f4f7ff;
+    caret-color: #f4f7ff;
+    -webkit-box-shadow: 0 0 0 1000px #0c1428 inset;
+    box-shadow: 0 0 0 1000px #0c1428 inset;
+    transition: background-color 9999s ease-out 0s;
+}
+
 .input-wrapper select {
     cursor: pointer;
     color: #aebbd0;
@@ -4738,4 +4750,14 @@ body.modern-report {
     }
 }
 
+.chart-card {
+    min-width: 0;
+    margin-bottom: 20px;
+}
 
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 20px;
+}

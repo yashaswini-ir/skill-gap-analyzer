@@ -1,4 +1,4 @@
-
+﻿```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,7 +39,6 @@
 
         </aside>
 
-
         <!-- MAIN CONTENT -->
         <main class="dashboard-main">
 
@@ -66,19 +65,18 @@
 
             </header>
 
-
-            <!-- STATISTICS -->
+            <!-- MAIN STATISTICS -->
             <section class="stats-grid">
 
                 <div class="stat-card">
                     <p>Career Readiness</p>
-                    <h2 id="skillMatch">0%</h2>
-                    <span>Overall skill match</span>
+                    <h2 id="skillMatch">--</h2>
+                    <span>Readiness score from your selected career role</span>
                 </div>
 
                 <div class="stat-card">
                     <p>Skills Matched</p>
-                    <h2 id="skillsLearned">0 / 0</h2>
+                    <h2 id="skillsLearned">--</h2>
                     <span>Skills meeting requirements</span>
                 </div>
 
@@ -88,19 +86,60 @@
                     <span>Based on skill assessment</span>
                 </div>
 
-                <div class="stat-card">
-                    <p>Problems Solved</p>
-                    <h2 id="problemsSolved">--</h2>
-                    <span>Coding profile integration pending</span>
-                </div>
-
             </section>
 
+            <!-- HACKERRANK CODING STATISTICS -->
+            <section class="dsa-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>HackerRank Coding Activity</h2>
+                        <p>Track your competitive programming progress.</p>
+                    </div>
+
+                    <a
+                        href="https://www.hackerrank.com/profile/yashaswiniirir"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="dashboard-button">
+                        View HackerRank Profile &#8599;
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Problems Solved</p>
+                        <h2 id="problemsSolved">--</h2>
+                        <span>Total coding challenges solved</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Hackos Points</p>
+                        <h2 id="hackosPoints">--</h2>
+                        <span>HackerRank Hackos</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Current Streak &#128293;</p>
+                        <h2 id="currentStreak">--</h2>
+                        <span>Consecutive active days</span>
+                    </div>
+
+                </div>
+
+                <p id="hackerRankMessage" class="chart-message">
+                    HackerRank statistics will be loaded when available.
+                </p>
+
+            </section>
 
             <!-- CHARTS -->
             <section class="dashboard-charts">
 
+                <!-- SKILL ANALYSIS -->
                 <div class="chart-card">
+
                     <div class="section-heading">
                         <div>
                             <h2>Skill Analysis</h2>
@@ -109,12 +148,22 @@
                     </div>
 
                     <div class="chart-container">
-                        <canvas id="skillChart"></canvas>
+                        <canvas
+                            id="skillChart"
+                            role="img"
+                            aria-label="Chart comparing current and required skill levels">
+                        </canvas>
                     </div>
+
+                    <p id="skillChartMessage" class="chart-message">
+                        Skill analysis will appear here when data is available.
+                    </p>
+
                 </div>
 
-
+                <!-- CAREER READINESS -->
                 <div class="chart-card">
+
                     <div class="section-heading">
                         <div>
                             <h2>Career Readiness</h2>
@@ -123,18 +172,22 @@
                     </div>
 
                     <div class="readiness-chart-container">
-                        <canvas id="readinessChart"></canvas>
+                        <canvas
+                            id="readinessChart"
+                            role="img"
+                            aria-label="Career readiness percentage chart">
+                        </canvas>
                     </div>
 
                     <p id="readinessMessage" class="chart-message">
                         Your readiness score will appear here.
                     </p>
+
                 </div>
 
             </section>
 
-
-            <!-- DSA SECTION -->
+            <!-- DSA PERFORMANCE -->
             <section class="dsa-section">
 
                 <div class="section-heading">
@@ -145,20 +198,33 @@
                 </div>
 
                 <div class="dsa-card">
+
                     <div>
-                        <h3>Data Structures</h3>
+                        <h3>
+                            <a
+                                href="https://leetcode.com/problemset/"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Data Structures &#8599;
+                            </a>
+                        </h3>
+
                         <p id="dsaStatus">
                             Complete your skill assessment to see your level.
                         </p>
                     </div>
 
-                    <a href="assessment.html" class="dashboard-button">
-                        Take Assessment
+                    <a
+                        href="https://leetcode.com/problemset/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="dashboard-button">
+                        Practice on LeetCode
                     </a>
+
                 </div>
 
             </section>
-
 
             <!-- QUICK ACTIONS -->
             <section class="quick-section">
@@ -177,7 +243,9 @@
 
     </div>
 
-    <script src="js/dashboard.js"></script>
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="js/dashboard.js?v=4"></script>
 
 </body>
 </html>
+```

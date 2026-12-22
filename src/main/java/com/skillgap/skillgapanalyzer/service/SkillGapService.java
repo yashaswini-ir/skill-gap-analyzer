@@ -2,7 +2,9 @@
 package com.skillgap.skillgapanalyzer.service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
@@ -40,6 +42,7 @@ public class SkillGapService {
 
         List<StudentSkill> studentSkills =
                 studentSkillRepository.findByStudentId(studentId);
+        Map<Long, StudentSkill> latestSkillById = latestSkillById(studentSkills);
 
         List<SkillGapResponse> result = new ArrayList<>();
 
@@ -54,19 +57,15 @@ public class SkillGapService {
             }
 
             Integer requiredLevel = required.getRequiredLevel();
-            Integer studentLevel = null;
-
-            for (StudentSkill studentSkill : studentSkills) {
-
-                if (studentSkill.getSkillId().equals(skillId)) {
-                    studentLevel = studentSkill.getProficiencyLevel();
-                    break;
-                }
-            }
+            StudentSkill assessed = latestSkillById.get(skillId);
+            Integer studentLevel = assessed == null
+                    || assessed.getProficiencyLevel() == null
+                    ? null
+                    : clampLevel(assessed.getProficiencyLevel());
 
             String status;
 
-            if (studentLevel == null) {
+            if (studentLevel == null || studentLevel == 0) {
                 status = "Missing";
             } else if (requiredLevel != null
                     && studentLevel < requiredLevel) {
@@ -94,6 +93,7 @@ public class SkillGapService {
 
         List<StudentSkill> studentSkills =
                 studentSkillRepository.findByStudentId(studentId);
+        Map<Long, StudentSkill> latestSkillById = latestSkillById(studentSkills);
 
         if (requiredSkills.isEmpty()) {
             return 0.0;
@@ -106,25 +106,20 @@ public class SkillGapService {
 
             Integer requiredLevel = required.getRequiredLevel();
 
-            if (requiredLevel == null || requiredLevel <= 0) {
+            if (requiredLevel == null || requiredLevel <= 0 || required.getSkillId() == null) {
                 continue;
             }
 
-            totalRequired += requiredLevel;
+            int targetLevel = clampLevel(requiredLevel);
+            if (targetLevel == 0) {
+                continue;
+            }
+            totalRequired += targetLevel;
 
-            for (StudentSkill student : studentSkills) {
-
-                if (required.getSkillId().equals(student.getSkillId())) {
-
-                    Integer studentLevel = student.getProficiencyLevel();
-
-                    if (studentLevel != null) {
-                        totalAchieved += Math.min(
-                                studentLevel, requiredLevel);
-                    }
-
-                    break;
-                }
+            StudentSkill assessed = latestSkillById.get(required.getSkillId());
+            if (assessed != null && assessed.getProficiencyLevel() != null) {
+                totalAchieved += Math.min(
+                        clampLevel(assessed.getProficiencyLevel()), targetLevel);
             }
         }
 
@@ -135,5 +130,26 @@ public class SkillGapService {
         return Math.round(
                 (totalAchieved / totalRequired) * 10000.0
         ) / 100.0;
+    }
+
+    private Map<Long, StudentSkill> latestSkillById(List<StudentSkill> studentSkills) {
+        Map<Long, StudentSkill> latest = new HashMap<>();
+        for (StudentSkill candidate : studentSkills) {
+            if (candidate.getSkillId() == null) {
+                continue;
+            }
+            latest.merge(candidate.getSkillId(), candidate, (existing, incoming) -> {
+                Long existingId = existing.getId();
+                Long incomingId = incoming.getId();
+                if (existingId == null) return incoming;
+                if (incomingId == null) return existing;
+                return incomingId > existingId ? incoming : existing;
+            });
+        }
+        return latest;
+    }
+
+    private int clampLevel(Integer level) {
+        return Math.max(0, Math.min(5, level));
     }
 }

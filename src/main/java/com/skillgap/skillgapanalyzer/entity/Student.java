@@ -18,6 +18,7 @@ public class Student {
     private String college;
     private String department;
     private Integer yearOfStudy;
+    private String hackerrankProfile;
 
     // Default constructor
     public Student() {
@@ -76,5 +77,13 @@ public class Student {
 
     public void setYearOfStudy(Integer yearOfStudy) {
         this.yearOfStudy = yearOfStudy;
+    }
+
+    public String getHackerrankProfile() {
+        return hackerrankProfile;
+    }
+
+    public void setHackerrankProfile(String hackerrankProfile) {
+        this.hackerrankProfile = hackerrankProfile;
     }
 }

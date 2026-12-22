@@ -10,4 +10,7 @@ public interface StudentSkillRepository extends JpaRepository<StudentSkill, Long
 
     List<StudentSkill> findByStudentId(Long studentId);
 
+    List<StudentSkill> findByStudentIdAndSkillIdOrderByIdDesc(
+            Long studentId, Long skillId);
+
 }

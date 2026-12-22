@@ -2,8 +2,13 @@
 package com.skillgap.skillgapanalyzer.service;
 
 import java.util.List;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
 
 import com.skillgap.skillgapanalyzer.entity.JobRole;
 import com.skillgap.skillgapanalyzer.repository.JobRoleRepository;
@@ -22,6 +27,14 @@ public class JobRoleService {
     }
 
     public List<JobRole> getAllJobRoles() {
-        return jobRoleRepository.findAll();
+        Map<String, JobRole> uniqueRoles = new LinkedHashMap<>();
+        for (JobRole role : jobRoleRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))) {
+            if (role.getRoleName() == null) {
+                continue;
+            }
+            String key = role.getRoleName().trim().toLowerCase(Locale.ROOT);
+            uniqueRoles.putIfAbsent(key, role);
+        }
+        return new ArrayList<>(uniqueRoles.values());
     }
 }

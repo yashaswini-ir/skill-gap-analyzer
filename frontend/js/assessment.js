@@ -14,6 +14,12 @@ const progressBar = document.getElementById("assessmentProgress");
 const submitButton = document.getElementById("submitAssessment");
 
 let assessmentSkills = [];
+let pendingSkills = [];
+let completedSkills = [];
+
+const assessmentStatus = document.getElementById("assessmentStatus");
+const completedSkillList = document.getElementById("completedSkillList");
+const completedSkillsSection = document.getElementById("completedSkillsSection");
 
 const levelOptions = [
     {
@@ -56,17 +62,19 @@ async function loadAssessment() {
             return;
         }
 
-        const [roleResponse, skillResponse, requirementResponse] =
+        const [roleResponse, skillResponse, requirementResponse, studentSkillResponse] =
             await Promise.all([
                 fetch(`${API_BASE}/job-roles`),
                 fetch(`${API_BASE}/skills`),
-                fetch(`${API_BASE}/job-role-skills`)
+                fetch(`${API_BASE}/job-role-skills`),
+                fetch(`${API_BASE}/student-skills`)
             ]);
 
         if (
             !roleResponse.ok ||
             !skillResponse.ok ||
-            !requirementResponse.ok
+            !requirementResponse.ok ||
+            !studentSkillResponse.ok
         ) {
             throw new Error("Unable to load assessment data.");
         }
@@ -74,8 +82,13 @@ async function loadAssessment() {
         const roles = await roleResponse.json();
         const skills = await skillResponse.json();
         const requirements = await requirementResponse.json();
+        const savedStudentSkills = await studentSkillResponse.json();
 
-        const selectedRole = roles.find(role => role.id === jobRoleId);
+        if (!Array.isArray(savedStudentSkills)) {
+            throw new Error("Invalid saved assessment response.");
+        }
+
+        const selectedRole = roles.find(role => Number(role.id) === jobRoleId);
 
         if (!selectedRole) {
             throw new Error("Selected career role was not found.");
@@ -84,9 +97,9 @@ async function loadAssessment() {
         roleTitle.textContent = selectedRole.roleName;
 
         assessmentSkills = requirements
-            .filter(item => item.jobRoleId === jobRoleId)
+            .filter(item => Number(item.jobRoleId) === jobRoleId)
             .map(item => {
-                const skill = skills.find(s => s.id === item.skillId);
+                const skill = skills.find(s => Number(s.id) === Number(item.skillId));
 
                 return skill ? {
                     id: skill.id,
@@ -96,16 +109,46 @@ async function loadAssessment() {
             })
             .filter(Boolean);
 
+        const savedBySkillId = new Map();
+        savedStudentSkills
+            .filter(item => Number(item.studentId) === Number(student.id))
+            .sort((a, b) => Number(a.id || 0) - Number(b.id || 0))
+            .forEach(item => savedBySkillId.set(Number(item.skillId), item));
+
+        completedSkills = assessmentSkills
+            .filter(skill => savedBySkillId.has(Number(skill.id)))
+            .map(skill => ({
+                ...skill,
+                proficiencyLevel: Number(savedBySkillId.get(Number(skill.id)).proficiencyLevel)
+            }));
+        pendingSkills = assessmentSkills.filter(
+            skill => !savedBySkillId.has(Number(skill.id))
+        );
+        renderCompletedSkills();
+
         skillList.innerHTML = "";
 
         if (assessmentSkills.length === 0) {
-            skillList.textContent =
+            assessmentForm.hidden = true;
+            assessmentStatus.hidden = false;
+            assessmentStatus.textContent =
                 "No assessment skills are available for this career role.";
             updateProgress();
             return;
         }
 
-        assessmentSkills.forEach((skill, index) => {
+        if (pendingSkills.length === 0) {
+            assessmentForm.hidden = true;
+            assessmentStatus.hidden = false;
+            assessmentStatus.textContent = "All skills completed!";
+            updateProgress();
+            return;
+        }
+
+        assessmentForm.hidden = false;
+        assessmentStatus.hidden = true;
+
+        pendingSkills.forEach((skill, index) => {
 
             const card = document.createElement("article");
             card.className = "assessment-skill-card";
@@ -221,9 +264,37 @@ async function loadAssessment() {
 }
 
 
+function renderCompletedSkills() {
+    completedSkillList.innerHTML = "";
+    completedSkillsSection.hidden = completedSkills.length === 0;
+
+    completedSkills.forEach(skill => {
+        const card = document.createElement("article");
+        card.className = "assessment-skill-card";
+        card.style.padding = "16px 20px";
+
+        const title = document.createElement("strong");
+        title.textContent = skill.name;
+        title.style.color = "#f0f1ff";
+
+        const score = document.createElement("span");
+        score.className = "required-level-badge";
+        score.textContent = `Assessed level: ${skill.proficiencyLevel}/5`;
+
+        const row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.justifyContent = "space-between";
+        row.style.alignItems = "center";
+        row.style.gap = "12px";
+        row.append(title, score);
+        card.appendChild(row);
+        completedSkillList.appendChild(card);
+    });
+}
+
 function updateProgress() {
 
-    const selectedCount = assessmentSkills.filter(skill => {
+    const selectedCount = pendingSkills.filter(skill => {
 
         return document.querySelector(
             `input[name="skill-${skill.id}"]:checked`
@@ -233,22 +304,22 @@ function updateProgress() {
 
     const total = assessmentSkills.length;
 
+    const completedCount = completedSkills.length + selectedCount;
     const percentage = total > 0
-        ? Math.round((selectedCount / total) * 100)
+        ? Math.round((completedCount / total) * 100)
         : 0;
 
-    progressText.textContent =
-        `${selectedCount} of ${total} skills completed`;
+    progressText.textContent = `${completedCount} of ${total} skills completed`;
 
     progressPercent.textContent = `${percentage}%`;
 
     progressBar.style.width = `${percentage}%`;
 
-    submitButton.disabled = selectedCount !== total;
+    submitButton.disabled = selectedCount !== pendingSkills.length;
 
     submitButton.classList.toggle(
         "assessment-submit-disabled",
-        selectedCount !== total
+        selectedCount !== pendingSkills.length
     );
 }
 
@@ -257,12 +328,12 @@ assessmentForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    if (assessmentSkills.length === 0) {
+    if (pendingSkills.length === 0) {
         alert("No skills are available to submit.");
         return;
     }
 
-    const incomplete = assessmentSkills.find(skill => {
+    const incomplete = pendingSkills.find(skill => {
 
         return !document.querySelector(
             `input[name="skill-${skill.id}"]:checked`
@@ -280,7 +351,7 @@ assessmentForm.addEventListener("submit", async function(event) {
 
     try {
 
-        for (const skill of assessmentSkills) {
+        for (const skill of pendingSkills) {
 
             const selectedLevel = document.querySelector(
                 `input[name="skill-${skill.id}"]:checked`
@@ -316,9 +387,7 @@ assessmentForm.addEventListener("submit", async function(event) {
             }
         }
 
-        alert("Assessment submitted successfully!");
-
-        window.location.href = "report.html";
+        await loadAssessment();
 
     } catch (error) {
 
@@ -330,6 +399,7 @@ assessmentForm.addEventListener("submit", async function(event) {
         );
 
         submitButton.disabled = false;
+        await loadAssessment();
         submitButton.textContent = "Submit Assessment →";
     }
 

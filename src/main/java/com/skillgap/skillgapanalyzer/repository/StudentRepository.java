@@ -6,4 +6,6 @@ import com.skillgap.skillgapanalyzer.entity.Student;
 
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
+    boolean existsByEmailIgnoreCase(String email);
+
 }
